@@ -1,0 +1,24 @@
+services:
+  backend:
+    profiles: !reset []
+    env_file: !reset []
+    environment:
+      SECRET_KEY: ${TICKET_SECRET_KEY:?Set TICKET_SECRET_KEY}
+      DEBUG: "False"
+      ALLOWED_HOSTS: localhost,127.0.0.1,${TICKET_ALLOWED_HOSTS:-localhost}
+      DB_PASSWORD: ${TICKET_DB_PASSWORD:?Set TICKET_DB_PASSWORD}
+    volumes:
+      - media:/app/media
+
+  db:
+    environment:
+      POSTGRES_PASSWORD: ${TICKET_DB_PASSWORD:?Set TICKET_DB_PASSWORD}
+    ports: !reset []
+
+  frontend:
+    profiles: !reset []
+    ports: !override
+      - "${TICKET_WEB_PORT:-8080}:80"
+
+volumes:
+  media:

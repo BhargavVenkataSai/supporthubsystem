@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #131722;
+  --color-foreground: #eceff3;
+  --color-card: #1b202d;
+  --color-primary: #b3e93a;
+  --color-primary-deep: #caf963;
+  --color-primary-foreground: #11151e;
+  --color-secondary: #f6ad31;
+  --color-secondary-deep: #ffc768;
+  --color-accent: #293723;
+  --color-accent-foreground: #d4f69a;
+  --color-muted: #292f3e;
+  --color-muted-foreground: #aab4c5;
+  --color-border: #363e50;
+  --color-destructive: #ff929b;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: "JetBrains Mono Variable", monospace;
+  --shadow-soft: 0 12px 36px #070a122b;
+}
+
+@layer base {
+  html { color-scheme: dark; accent-color: var(--color-primary); }
+  body {
+    min-height: 100vh;
+    background-image: radial-gradient(ellipse at 50% 0%, #b3e93a0a, transparent 65%),
+      linear-gradient(#b3e93a07 1px, transparent 1px),
+      linear-gradient(90deg, #b3e93a07 1px, transparent 1px);
+    background-size: auto, 48px 48px, 48px 48px;
+  }
+  th { @apply font-mono text-xs tracking-wider uppercase text-muted-foreground; }
+}
+
+@layer components {
+  .brand { @apply flex items-center gap-3 text-xl font-extrabold tracking-tight; }
+  .field { transition: border-color .15s, box-shadow .15s; }
+  .field:focus { @apply border-primary ring-3 ring-primary/15; }
+  li.card { @apply transition-colors hover:border-primary/50 focus-within:border-primary/50; }
+  .btn-primary:hover { box-shadow: 0 0 18px #b3e93a18; }
+}
+
+@layer base {
+  body { @apply bg-background font-sans text-foreground antialiased; }
+  h1, h2, h3 { @apply text-balance; }
+  button, a, input, select, textarea { touch-action: manipulation; }
+  button:not(:disabled), select:not(:disabled) { cursor: pointer; }
+  input[type="password"]::-ms-reveal { display: none; }
+  :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+  :disabled { opacity: .6; }
+  th, td, time, .badge { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .page { @apply mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12; }
+  .page-title { @apply text-3xl font-extrabold tracking-tight sm:text-4xl; }
+  .card { @apply rounded-xl border border-border bg-card shadow-soft; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors; }
+  .btn-sm, .btn-xs { @apply px-3; }
+  .btn-primary { @apply bg-primary text-primary-foreground font-extrabold hover:bg-primary-deep; }
+  .btn-outline { @apply border border-border bg-background text-foreground hover:bg-muted; }
+  .btn-ghost { @apply text-primary hover:bg-accent; }
+  .field { @apply min-h-11 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground; }
+  .field[aria-invalid="true"] { @apply border-destructive; }
+  textarea.field { @apply resize-y; }
+  .label { @apply mb-1.5 block text-sm font-semibold; }
+  .field-error { @apply mt-1.5 text-sm text-destructive; }
+  .badge { @apply inline-flex rounded-full px-2.5 py-1 font-mono text-xs font-medium whitespace-nowrap; }
+  .link { @apply font-semibold text-primary underline underline-offset-4 hover:text-primary-deep; }
+  .feedback { @apply rounded-lg border border-border bg-background p-4 text-sm text-muted-foreground; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
